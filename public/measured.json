@@ -1,0 +1,9 @@
+{"measured_on": "2026-12-01, headless Chromium on a Linux box, CPU only (WASM, no GPU)",
+ "notes": [
+  "<strong>Cut-out speed:</strong> 8.5 to 17.1 s per photo on a CPU with no GPU (6 runs). The first run also took about 6 s to download and load the model over a fast connection. With WebGPU on a normal laptop it should be much faster, but I haven't measured that.",
+  "<strong>Scene speed:</strong> 4.3 to 5.4 s per new AI image (3 requests). The same prompt and seed came back cached in 0.5 s. A request sent sooner than about 45 s after the last one was refused with \"free limit reached\". When that happens, the page uses the studio backdrop.",
+  "<strong>Compose:</strong> 52 to 94 ms per ad.",
+  "<strong>Cut-out quality isn't benchmarked.</strong> I checked it by eye on the three sample photos, which are AI-generated too. Glass and other see-through products keep their old background inside them (look at the perfume bottle).",
+  "<strong>The AI doesn't always follow the prompt.</strong> It's asked for an empty surface, but the marble scene still put a jar and a bottle on the counter. The page also doesn't know where the table top is, so a product can look like it's floating a little.",
+  "<strong>Not tested:</strong> real phone photos taken by sellers, very large images, and Safari."
+ ]}

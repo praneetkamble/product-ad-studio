@@ -1,0 +1,44 @@
+[
+ {
+  "run": "perfume-marble-post.jpg",
+  "wall_s": 23.9,
+  "cutMs": 17099,
+  "loadMs": 6120,
+  "bgMs": 545,
+  "bgAI": true,
+  "mixMs": 82,
+  "brightness": 1.0554143333314334,
+  "note": ""
+ },
+ {
+  "run": "sneakers-beach-story.jpg",
+  "wall_s": 14.4,
+  "cutMs": 9144,
+  "loadMs": 14,
+  "bgMs": 4977,
+  "bgAI": true,
+  "mixMs": 94,
+  "brightness": 0.9976822216987189,
+  "note": ""
+ },
+ {
+  "run": "mug-diwali-post.jpg",
+  "wall_s": 13.0,
+  "cutMs": 8512,
+  "loadMs": 14,
+  "bgMs": 4337,
+  "bgAI": true,
+  "mixMs": 52,
+  "brightness": 0.88,
+  "note": ""
+ },
+ {
+  "run": "mug-cafe-post-studio.jpg",
+  "wall_s": 8.8,
+  "cutMs": 8683,
+  "loadMs": 14,
+  "mixMs": 52,
+  "brightness": 1.12,
+  "note": ""
+ }
+]

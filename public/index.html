@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Ad Studio · plain product photo to ad, in your browser</title>
+<meta name="description" content="Turn a plain product photo into a styled Instagram ad: in-browser background removal, an AI-generated scene, shadows and ad text. Free tools only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <p class="kicker">Generative AI project · Praneet Kamble</p>
+  <h1>Product Ad Studio</h1>
+  <p class="lede">Drop in a plain product photo and get an Instagram-ready ad. The product is cut out in your browser, an AI model paints a new scene behind it, and the page adds a shadow and your ad text.</p>
+</header>
+<main class="wrap studio">
+  <form id="form" class="card controls" autocomplete="off">
+    <fieldset>
+      <legend>1. Product photo</legend>
+      <div class="samples" id="samples"></div>
+      <label class="upload">Or upload your own <input type="file" id="file" accept="image/*"></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Scene</legend>
+      <div class="styles" id="styles"></div>
+      <label>Or describe your own <input id="custom" placeholder="e.g. on a wooden cafe table with coffee beans"></label>
+      <label class="check"><input type="checkbox" id="useAI" checked> Paint the scene with AI (free service, about 1 image per 45 s)</label>
+    </fieldset>
+    <fieldset>
+      <legend>3. Ad text</legend>
+      <label>Brand <input id="brand" value="MAUVE & CO." maxlength="28"></label>
+      <label>Headline <input id="headline" value="Made for slow mornings" maxlength="40"></label>
+      <label>Offer <input id="offer" value="20% off this week" maxlength="28"></label>
+      <label>Button <input id="cta" value="Shop now" maxlength="16"></label>
+      <div class="row">
+        <label>Colour <input type="color" id="color" value="#c2410c"></label>
+        <label>Format <select id="format"><option value="post">Post 1080×1080</option><option value="story">Story 1080×1920</option></select></label>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button type="submit" class="btn" id="go">Make the ad</button>
+      <button type="button" class="btn ghost" id="again" disabled>New scene</button>
+    </div>
+  </form>
+
+  <section class="card preview">
+    <div class="canvaswrap"><canvas id="out" width="1080" height="1080"></canvas><div class="busy" id="busy"></div></div>
+    <ol class="steps" id="steps">
+      <li data-s="cut">Cut out the product <span></span></li>
+      <li data-s="bg">Paint the scene <span></span></li>
+      <li data-s="mix">Place, light and add text <span></span></li>
+    </ol>
+    <div class="actions"><a class="btn" id="download" download="product-ad.png" aria-disabled="true">Download PNG</a></div>
+    <p class="small" id="note"></p>
+  </section>
+</main>
+
+<section class="wrap about">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div class="card"><h3>1 · Cut-out</h3><p><a href="https://github.com/ZhengPeng7/BiRefNet">BiRefNet-lite</a> (MIT), run at 512×512 in your browser with Transformers.js. The first run downloads about 94 MB, and after that it's cached. Your photo isn't uploaded anywhere for this step.</p></div>
+    <div class="card"><h3>2 · Scene</h3><p>Only a text prompt is sent to <a href="https://pollinations.ai">Pollinations</a>, a free text-to-image service, never your photo. The free tier allows about one image every 45 seconds. If it's busy or switched off, you get a plain studio backdrop drawn by the page instead.</p></div>
+    <div class="card"><h3>3 · Compose</h3><p>Plain canvas code: it trims to the product's edges, fits it to the layout, adds a soft contact shadow and drop shadow, nudges its brightness towards the scene, and sets the text in Poppins.</p></div>
+  </div>
+  <h2>Measured, not promised</h2>
+  <ul class="notes" id="measured"></ul>
+</section>
+<footer class="wrap foot"><a href="https://github.com/praneetkamble/product-ad-studio">Code on GitHub</a> · <a href="https://m-10-nu.vercel.app">Praneet Kamble's portfolio</a> · The sample product photos are AI-generated too.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
